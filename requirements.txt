@@ -4,3 +4,4 @@ pathlib
 matplotlib
 holidays
 ipykernel
+lightgbm scikit-learn
