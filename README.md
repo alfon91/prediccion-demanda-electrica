@@ -31,3 +31,10 @@ Predecir la demanda eléctrica diaria y comparar distintos modelos
 - Los festivos son los de Andalucía, aunque la demanda es nacional.
 
 Datos: Red Eléctrica (REData) y Open-Meteo.com.
+
+## Experimentos
+| Cambio | MAPE (test 2024-25) | Conclusión |
+|---|---|---|
+| + temperatura | 3,24 % → 2,61 % | Mejora clara, se mantiene |
+| Festivos nacionales en vez de andaluces | 2,61 % → 2,61 % | Sin efecto apreciable |
+| + grados frío/calor | 2,61 % → 2,64 % | Sin mejora: LightGBM ya aprende la forma de U |
