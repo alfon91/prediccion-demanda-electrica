@@ -18,8 +18,16 @@ Predecir la demanda eléctrica diaria y comparar distintos modelos
 3. Ejecuta: `python src/descargar_datos.py`
 
 
-## Resultados (test: 2024-2025, sin el 28-04-2025)
+## Resultados (test: 2024-2025, excluyendo el 28-04-2025)
 | Modelo | MAE (MWh) | MAPE |
 |---|---|---|
-| Baseline (hace 7 días) | 29.970 | 4,34 % |
+| Baseline (mismo día de la semana anterior) | 29.970 | 4,34 % |
 | LightGBM (calendario) | 22.399 | 3,24 % |
+| LightGBM (calendario + temperatura) | 17.850 | 2,61 % |
+
+## Decisiones y limitaciones
+- El 28-04-2025 (apagón nacional) se excluye de la evaluación por ser un evento extraordinario.
+- La temperatura usada es la observada, no la prevista, por lo que los resultados son algo optimistas.
+- Los festivos son los de Andalucía, aunque la demanda es nacional.
+
+Datos: Red Eléctrica (REData) y Open-Meteo.com.
