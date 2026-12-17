@@ -18,12 +18,22 @@ Predecir la demanda eléctrica diaria y comparar distintos modelos
 3. Ejecuta: `python src/descargar_datos.py`
 
 
-## Resultados (test: 2024-2025, excluyendo el 28-04-2025)
-| Modelo | MAE (MWh) | MAPE |
-|---|---|---|
-| Baseline (mismo día de la semana anterior) | 29.970 | 4,34 % |
-| LightGBM (calendario) | 22.399 | 3,24 % |
-| LightGBM (calendario + temperatura) | 17.850 | 2,61 % |
+## Backtesting (ventana expansiva, MAPE %)
+| Año | Baseline | Calendario | + Temperatura |
+|---|---|---|---|
+| 2019 | 4,06 | 2,70 | 1,96 |
+| 2020 | 4,07 | 6,42 | 6,22 |
+| 2021 | 4,08 | 3,09 | 2,54 |
+| 2022 | 4,72 | 4,22 | 3,67 |
+| 2023 | 4,78 | 3,74 | 3,12 |
+| 2024 | 4,06 | 3,20 | 2,54 |
+| 2025 | 4,62 | 3,36 | 2,66 |
+| **Media sin 2020** | 4,39 | 3,39 | **2,75** |
+
+## Conclusiones
+- La temperatura mejora el modelo en todos los años probados.
+- Festivos nacionales y grados frío/calor no aportan (probados, descartados).
+- En 2020 el baseline supera a los modelos: no están preparados para eventos sin precedentes.
 
 ## Decisiones y limitaciones
 - El 28-04-2025 (apagón nacional) se excluye de la evaluación por ser un evento extraordinario.
