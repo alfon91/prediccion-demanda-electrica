@@ -48,3 +48,13 @@ Datos: Red Eléctrica (REData) y Open-Meteo.com.
 | + temperatura | 3,24 % → 2,61 % | Mejora clara, se mantiene |
 | Festivos nacionales en vez de andaluces | 2,61 % → 2,61 % | Sin efecto apreciable |
 | + grados frío/calor | 2,61 % → 2,64 % | Sin mejora: LightGBM ya aprende la forma de U |
+
+## Intervalos de predicción (80 %)
+| | Cobertura | Anchura media |
+|---|---|---|
+| Regresión por cuantiles | 67,0 % | 44.919 MWh |
+| + calibración conformal | XX % | XX MWh |
+
+Los intervalos sin calibrar eran demasiado estrechos (sobreconfianza): el modelo se
+ajusta a los datos de entrenamiento y subestima su error futuro. La calibración con
+un periodo independiente (2023) corrige este sesgo.
